@@ -1,0 +1,48 @@
+#include <iostream>
+#include <vector>
+#include <string>
+
+using namespace std;
+
+struct Student {
+    string name;
+    float gpa;
+    double income;
+};
+
+int main() {
+    int numStudents;
+    double threshold;
+    
+    cout << "Enter the income threshold: ";
+    cin >> threshold;
+    cout << "Enter number of students: ";
+    cin >> numStudents;
+
+    vector<Student> students(numStudents);
+    vector<string> eligibleStudents;
+
+    for(int i = 0; i < numStudents; i++) {
+        cout << "\nStudent " << i + 1 << " Name: ";
+        cin >> students[i].name;
+        cout << "GPA: ";
+        cin >> students[i].gpa;
+        cout << "Family Income: ";
+        cin >> students[i].income;
+
+        if(students[i].gpa >= 85 && students[i].income < threshold) {
+            eligibleStudents.push_back(students[i].name);
+        }
+    }
+
+    cout << "\n--- Eligible Students List ---\n";
+    if(eligibleStudents.empty()) {
+        cout << "No students qualified." << endl;
+    } else {
+        for(const string& name : eligibleStudents) {
+            cout << "- " << name << endl;
+        }
+    }
+
+    return 0;
+}
